@@ -26,6 +26,28 @@ Temukan fitur-fitur lengkap pada aplikasi presensi O-Present:
 ## Getting Started
 
 Anda perlu melakukan sedikit konfigurasi di bawah ini sebelum mulai menjalankan web O-Present:
+
+### Catatan kompatibilitas CodeIgniter 4.7
+
+Project ini menggunakan CodeIgniter 4.7. Pastikan konfigurasi berikut tersedia:
+
+- `app/Config/App.php` memiliki `public string $permittedURIChars = 'a-z 0-9~%.:_\-';`
+- `app/Config/Format.php` memiliki `public int $jsonEncodeDepth = 512;`
+- `app/Config/Kint.php` tidak menggunakan `AbstractRenderer::SORT_FULL` atau properti `$richSort`.
+- File `spark` dan `public/index.php` menggunakan `system/Boot.php`, bukan `system/bootstrap.php`.
+
+Jika project di-upgrade dari CodeIgniter versi lama, jalankan migration dengan perintah berikut:
+
+```console
+php spark migrate
+```
+
+Jangan menambahkan nama file migration sebagai argumen. Untuk memeriksa status migration:
+
+```console
+php spark migrate:status
+```
+
 1. Anda dapat mengunduh kode sumber aplikasi ini dari repositori GitHub dengan tombol "Download ZIP" atau jalankan perintah berikut di terminal Anda:
    ```console
    git clone https://github.com/josephines1/o-present.git
@@ -252,8 +274,7 @@ Anda perlu melakukan sedikit konfigurasi di bawah ini sebelum mulai menjalankan 
 17. Kembali ke terminal, jalankan perintah migrate dan seed
     - Migrate
       ```console
-      php spark migrate -2024-02-02-091537_create_opresent_tables
-      php spark migrate -2024-02-02-142048_create_auth_tables
+      php spark migrate
       ```
 
     - Seed
