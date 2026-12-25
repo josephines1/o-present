@@ -35,7 +35,7 @@ class PresensiModel extends Model
         $total = 0;
 
         if ($tanggal_dari || $tanggal_sampai) {
-            $this->builder->where('tanggal_masuk BETWEEN ' . "'" . $tanggal_dari . "'" . ' AND ' . "'" . $tanggal_sampai . "'");
+            $this->builder->where('tanggal_masuk >=', $tanggal_dari)->where('tanggal_masuk <=', $tanggal_sampai);
         }
 
         $countQuery = clone $this->builder;
@@ -88,7 +88,7 @@ class PresensiModel extends Model
         $tanggal_sekarang = date('Y-m-d');
 
         if ($tanggal_dari || $tanggal_sampai) {
-            $this->builder->where('presensi.tanggal_masuk BETWEEN ' . "'" . $tanggal_dari . "'" . ' AND ' . "'" . $tanggal_sampai . "'");
+            $this->builder->where('presensi.tanggal_masuk >=', $tanggal_dari)->where('presensi.tanggal_masuk <=', $tanggal_sampai);
         } else {
             $this->builder->where('presensi.tanggal_masuk = ' . "'" . $tanggal_sekarang . "'");
         }
@@ -130,7 +130,7 @@ class PresensiModel extends Model
 
         if ($filter_bulan || $filter_tahun) {
             $bulan_filter = $filter_tahun . '-' . $filter_bulan;
-            $this->builder->where('DATE_FORMAT(presensi.tanggal_masuk, "%Y-%m") = ' . "'" . $bulan_filter . "'");
+            $this->builder->where('DATE_FORMAT(presensi.tanggal_masuk, "%Y-%m")', $bulan_filter);
         } else {
             $this->builder->where('DATE_FORMAT(presensi.tanggal_masuk, "%Y-%m") = ' . "'" . $bulan_sekarang . "'");
         }
